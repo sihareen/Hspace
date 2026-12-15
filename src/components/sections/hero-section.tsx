@@ -66,7 +66,7 @@ export function HeroSection() {
 
           <h1
             id="hero-title"
-            className="mt-6 font-display text-[clamp(2.25rem,1.6rem+4.1vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance text-ink"
+            className="mt-6 font-display text-[clamp(1.9rem,1.3rem+3.65vw,4.5rem)] leading-[0.98] font-extrabold tracking-[-0.035em] text-balance text-ink"
           >
             Systems that stay
             <br />

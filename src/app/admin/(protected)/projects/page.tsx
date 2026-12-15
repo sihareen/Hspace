@@ -118,7 +118,7 @@ export default async function AdminProjectsPage({ searchParams }: AdminProjectsP
           <p className="admin-label">Projects</p>
           <div className="mt-3 flex items-baseline justify-between gap-3">
             <p className="text-[2rem] leading-none font-bold tracking-[-0.03em] text-ink">{projects.length}</p>
-            <p className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">
+            <p className="hidden font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3 min-[380px]:block">
               {published} live · {drafts} draft
             </p>
           </div>
@@ -134,7 +134,9 @@ export default async function AdminProjectsPage({ searchParams }: AdminProjectsP
             <p className="text-[2rem] leading-none font-bold tracking-[-0.03em] text-ink">
               {String(published).padStart(2, "0")}
             </p>
-            <p className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-signal">{publishedShare}% of catalogue</p>
+            <p className="hidden font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-signal min-[380px]:block">
+              {publishedShare}% of catalogue
+            </p>
           </div>
           <p className="mt-4 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">Visible on the public site</p>
         </div>
@@ -147,7 +149,7 @@ export default async function AdminProjectsPage({ searchParams }: AdminProjectsP
             </p>
             <p
               className={cn(
-                "font-mono text-[0.5625rem] uppercase tracking-[0.1em]",
+                "hidden font-mono text-[0.5625rem] uppercase tracking-[0.1em] min-[380px]:block",
                 drafts === 0 ? "text-signal" : "text-primary",
               )}
             >
@@ -163,7 +165,9 @@ export default async function AdminProjectsPage({ searchParams }: AdminProjectsP
             <p className="text-[2rem] leading-none font-bold tracking-[-0.03em] text-ink">
               {String(experienceTotal).padStart(2, "0")}
             </p>
-            <p className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">{educationTotal} education</p>
+            <p className="hidden font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3 min-[380px]:block">
+              {educationTotal} education
+            </p>
           </div>
           <p className="mt-4 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-ink-3">Timeline entries</p>
         </div>
@@ -254,7 +258,7 @@ export default async function AdminProjectsPage({ searchParams }: AdminProjectsP
           </div>
         </section>
 
-        <aside className="space-y-3">
+        <aside className="min-w-0 space-y-3">
           <section aria-labelledby="activity-title" className="admin-panel">
             <div className="flex items-center justify-between border-b border-line px-4 py-3">
               <h2 id="activity-title" className="text-sm font-semibold text-ink">
