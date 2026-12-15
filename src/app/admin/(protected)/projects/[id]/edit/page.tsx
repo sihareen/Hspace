@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 
 import { deleteProjectAction, updateProjectAction } from "@/app/admin/actions";
 import { ProjectForm } from "@/components/admin/project-form";
+import { AdminNotice, AdminPageHeader, adminButtonGhost } from "@/components/admin/ui";
 import { listProjectCoverFiles, parseLocalCoverFileNamesFromStoredImages } from "@/lib/project-covers";
 import { getPrisma } from "@/lib/prisma";
 
@@ -16,20 +17,20 @@ export default async function EditProjectPage({ params, searchParams }: EditProj
   const coverFiles = await listProjectCoverFiles();
   const errorMessage =
     query.error === "invalid_cover"
-      ? "Nama file cover tidak valid. Pilih dari daftar gambar yang tersedia."
+      ? "That cover file is not valid. Pick one from the available images."
       : query.error === "db_error"
-        ? "Gagal update/delete ke database. Cek koneksi DATABASE_URL lalu coba ulang."
+        ? "Could not update or delete the project. Check DATABASE_URL and try again."
         : query.error
-          ? "Invalid input. Please review all fields."
+          ? "Invalid input. Review every field and try again."
           : null;
 
   const uploadMessage =
     query.upload === "success"
-      ? `File "${query.file}" berhasil diupload.`
+      ? `File "${query.file}" uploaded.`
       : query.upload === "error"
         ? query.message
           ? decodeURIComponent(query.message)
-          : "Upload gagal."
+          : "Upload failed."
         : null;
 
   const project = await getPrisma().project.findUnique({ where: { id } });
@@ -53,40 +54,27 @@ export default async function EditProjectPage({ params, searchParams }: EditProj
   const boundDeleteAction = deleteProjectAction.bind(null, project.id);
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold uppercase tracking-tight text-[var(--text-primary)]">Edit Project</h1>
-        <a
-          href="/admin/projects"
-          className="border border-[var(--border)] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[var(--text-primary)] transition-colors hover:border-[var(--text-primary)]"
-        >
-          Back to List
-        </a>
-      </div>
+    <div className="space-y-4">
+      <AdminPageHeader
+        eyebrow="Projects"
+        title="Edit project"
+        description={project.title}
+        actions={
+          <a href="/admin/projects" className={adminButtonGhost}>
+            ← Back to list
+          </a>
+        }
+      />
 
-      <div className="h-px w-full bg-[var(--border)]" />
-
-      {errorMessage ? (
-        <div className="border border-rose-400/30 bg-rose-500/5 p-4 text-sm text-rose-700">
-          {errorMessage}
-        </div>
-      ) : null}
+      {errorMessage ? <AdminNotice>{errorMessage}</AdminNotice> : null}
 
       {uploadMessage ? (
-        <div
-          className={`border p-4 text-sm ${
-            query.upload === "success"
-              ? "border-emerald-400/30 bg-emerald-500/5 text-emerald-700"
-              : "border-rose-400/30 bg-rose-500/5 text-rose-700"
-          }`}
-        >
-          {uploadMessage}
-        </div>
+        <AdminNotice tone={query.upload === "success" ? "success" : "error"}>{uploadMessage}</AdminNotice>
       ) : null}
 
       <ProjectForm
         action={boundUpdateAction}
-        submitLabel="Update Project"
+        submitLabel="Update project"
         coverFiles={coverFiles}
         referer={`/admin/projects/${id}/edit`}
         defaults={{
@@ -103,14 +91,20 @@ export default async function EditProjectPage({ params, searchParams }: EditProj
         }}
       />
 
-      <form action={boundDeleteAction} className="pt-4">
-        <button
-          type="submit"
-          className="border-2 border-rose-600 bg-rose-600/10 px-6 py-3 text-sm font-bold uppercase tracking-wider text-rose-700 transition-colors hover:bg-rose-600 hover:text-white"
-        >
-          Delete Project
-        </button>
-      </form>
+      <div className="admin-panel flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="admin-label">Danger zone</p>
+          <p className="mt-2 text-sm text-ink-2">Deleting a project removes it from the portfolio permanently.</p>
+        </div>
+        <form action={boundDeleteAction}>
+          <button
+            type="submit"
+            className="inline-flex h-9 items-center justify-center rounded-xs border border-rose-500/40 px-4 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-rose-300 transition-colors duration-(--dur-fast) hover:bg-rose-500/10"
+          >
+            Delete project
+          </button>
+        </form>
+      </div>
     </div>
   );
 }

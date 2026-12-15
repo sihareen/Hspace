@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from "react";
 import { FiDownload, FiMenu, FiX } from "react-icons/fi";
 
+import { HspaceMark } from "@/components/brand/hspace-mark";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/components/ui/cn";
 import { scrollToSection } from "@/components/ui/scroll-to";
@@ -127,8 +128,12 @@ export function SiteHeader() {
             className="-ml-1 flex min-h-11 items-center gap-2.5 rounded-sm px-1"
             aria-label="Rizkan Harin, back to top"
           >
-            <span aria-hidden="true" className="font-display font-bold text-ink tracking-tight text-lg">
-              RH<span className="text-accent">.</span>
+            <HspaceMark size={28} />
+            <span
+              aria-hidden="true"
+              className="block font-display text-[0.8125rem] font-bold tracking-[0.14em] text-ink"
+            >
+              HSPACE
             </span>
           </a>
 

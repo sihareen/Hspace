@@ -1,5 +1,6 @@
 import { FiArrowUp, FiGithub, FiInstagram, FiLinkedin, FiMail } from "react-icons/fi";
 
+import { HspaceMark } from "@/components/brand/hspace-mark";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { contactContent } from "@/data/site-content";
 
@@ -17,11 +18,12 @@ export function SiteFooter() {
     <footer className="border-t border-line bg-surface">
       <div className="container-page py-8 md:py-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-1">
-            <p className="font-display font-bold text-ink tracking-tight text-lg">
-              RH<span className="text-accent">.</span>
-            </p>
-            <p className="t-chip text-ink-3 font-mono">Electrical Engineer · IoT · Embedded · Edge AI</p>
+          <div className="flex items-center gap-2.5">
+            <HspaceMark size={26} />
+            <div>
+              <p className="font-display text-sm font-bold tracking-[0.14em] text-ink">HSPACE</p>
+              <p className="t-chip font-mono text-ink-3">Electrical Engineer · IoT · Embedded · Edge AI</p>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

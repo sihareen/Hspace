@@ -1,4 +1,4 @@
-import { readdir } from "node:fs/promises";
+import { readdir, stat } from "node:fs/promises";
 import path from "node:path";
 
 const ALLOWED_IMAGE_EXTENSIONS = new Set([".png", ".jpg", ".jpeg", ".webp", ".gif"]);
@@ -72,6 +72,35 @@ export async function listProjectCoverFiles() {
       .sort((a, b) => a.localeCompare(b));
   } catch {
     return [];
+  }
+}
+
+export type CoverMediaStats = {
+  count: number;
+  bytes: number;
+};
+
+/** Count and total size of the local project cover library (admin system panel). */
+export async function getProjectCoverMediaStats(): Promise<CoverMediaStats> {
+  const coversDirectory = path.join(process.cwd(), "public", "project-covers");
+
+  try {
+    const entries = await readdir(coversDirectory, { withFileTypes: true });
+    const files = entries.filter((entry) => entry.isFile() && isAllowedCoverFileName(entry.name));
+    const sizes = await Promise.all(
+      files.map(async (file) => {
+        try {
+          const info = await stat(path.join(coversDirectory, file.name));
+          return info.size;
+        } catch {
+          return 0;
+        }
+      }),
+    );
+
+    return { count: files.length, bytes: sizes.reduce((total, size) => total + size, 0) };
+  } catch {
+    return { count: 0, bytes: 0 };
   }
 }
 

@@ -139,6 +139,50 @@
 }
 
 /* ------------------------------------------------------------------ */
+/* Admin: "Control Room" — always dark, scoped to the admin shell.      */
+/* Public site keeps Column Proof light/dark tokens untouched.         */
+/* ------------------------------------------------------------------ */
+
+.admin-shell {
+  color-scheme: dark;
+
+  --bg: #0b0c0d;
+  --surface: #121416;
+  --surface-2: #17191c;
+  --inverse: #f2f3f4;
+  --on-inverse: #0b0c0d;
+  --on-inverse-2: #838a92;
+
+  --ink: #f2f3f4;
+  --ink-2: #a8aeb5;
+  --ink-3: #838a92;
+
+  --primary: #ff5a1f;
+  --on-primary: #0b0c0d;
+  --primary-hover: #ff6d38;
+  --accent: #ff5a1f;
+  --signal: #6fe3c2;
+  --signal-dot: #6fe3c2;
+
+  --border: #23272b;
+  --border-strong: #3a4046;
+  --grid: #1a1d20;
+  --focus: #ff5a1f;
+
+  /* Legacy aliases: re-declared here because :root resolves them early. */
+  --background: var(--bg);
+  --secondary: var(--ink-2);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-2);
+  --grid-color: var(--grid);
+  --border-subtle: var(--surface-2);
+
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--ff-body);
+}
+
+/* ------------------------------------------------------------------ */
 /* Base                                                                */
 /* ------------------------------------------------------------------ */
 
@@ -371,6 +415,43 @@
   transition: background-color var(--dur-fast) var(--ease-out);
   &:hover {
     background-color: var(--surface-2);
+  }
+}
+
+/* Admin primitives (Control Room) */
+@utility admin-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+@utility admin-label {
+  font-family: var(--ff-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+@utility admin-field {
+  width: 100%;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink);
+  outline: none;
+  transition: border-color var(--dur-fast) var(--ease-out);
+  &::placeholder {
+    color: color-mix(in srgb, var(--ink-3) 70%, transparent);
+  }
+  &:focus {
+    border-color: var(--primary);
+  }
+  &:disabled {
+    opacity: 0.5;
   }
 }
 

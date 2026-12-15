@@ -6,10 +6,12 @@ import { FiCheck, FiCopy } from "react-icons/fi";
 type CopyEmailButtonProps = {
   email: string;
   className?: string;
+  /** Visible label next to the icon, e.g. "Copy". */
+  label?: string;
 };
 
-/** Icon button that copies the email address; announces the result via a polite live region. */
-export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
+/** Copies the email address; announces the result via a polite live region. */
+export function CopyEmailButton({ email, className, label }: CopyEmailButtonProps) {
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -44,7 +46,8 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
         title="Copy email address"
         className={className}
       >
-        {copied ? <FiCheck aria-hidden="true" className="size-4" /> : <FiCopy aria-hidden="true" className="size-4" />}
+        {copied ? <FiCheck aria-hidden="true" className="size-3.5" /> : <FiCopy aria-hidden="true" className="size-3.5" />}
+        {label ? <span>{copied ? "Copied" : label}</span> : null}
       </button>
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? "Email copied" : status === "failed" ? "Copy failed. Select the address to copy it." : ""}

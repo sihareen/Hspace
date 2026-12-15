@@ -1,181 +1,146 @@
-import type { ReactNode } from "react";
-import { FiArrowUpRight, FiDownload, FiGithub, FiInstagram, FiLinkedin, FiMail, FiMessageCircle } from "react-icons/fi";
-
 import { CopyEmailButton } from "@/components/sections/copy-email-button";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/components/ui/cn";
 import { Reveal } from "@/components/ui/reveal";
+import { cn } from "@/components/ui/cn";
 import { availability, contactContent } from "@/data/site-content";
 
-const focusInverse = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-inverse";
+const channels = [
+  { label: "LinkedIn", href: contactContent.linkedin },
+  { label: "GitHub", href: contactContent.github },
+  { label: "Instagram", href: contactContent.instagram },
+  { label: "WhatsApp", href: contactContent.whatsapp },
+] as const;
 
-function ChannelCard({
-  href,
-  label,
-  handle,
-  icon,
-  external,
-  accent,
-}: {
-  href: string;
-  label: string;
-  handle: string;
-  icon: ReactNode;
-  external?: boolean;
-  accent?: boolean;
-}) {
-  return (
-    <a
-      href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
-      className={cn(
-        "group relative flex flex-col justify-between gap-4 overflow-hidden rounded-sm p-4 transition-all duration-(--dur-base)",
-        focusInverse,
-        accent
-          ? "bg-accent/15 border border-accent/30 hover:bg-accent/20 hover:border-accent/50"
-          : "bg-on-inverse/5 border border-on-inverse/10 hover:bg-on-inverse/10 hover:border-on-inverse/25",
-      )}
-    >
-      <div className="flex items-start justify-between">
-        <span className={cn(
-          "grid size-10 place-items-center rounded-sm transition-colors duration-(--dur-fast) [&_svg]:size-5",
-          accent
-            ? "bg-accent/20 text-accent group-hover:bg-accent group-hover:text-on-primary"
-            : "bg-on-inverse/10 text-on-inverse/60 group-hover:bg-on-inverse/20 group-hover:text-on-inverse",
-        )}>
-          {icon}
-        </span>
-        <FiArrowUpRight
-          aria-hidden="true"
-          className="size-4 text-on-inverse/30 transition-transform duration-(--dur-fast) group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-on-inverse/60"
-        />
-      </div>
-      <div>
-        <span className="block font-mono text-[0.625rem] uppercase tracking-wider text-on-inverse/40">
-          {label}
-        </span>
-        <span className="mt-0.5 block text-sm font-semibold text-on-inverse truncate">{handle}</span>
-      </div>
-      {external ? <span className="sr-only"> (opens in new tab)</span> : null}
-    </a>
-  );
-}
+const focusPanel = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
 
 export function ContactSection() {
-  const { email, linkedin, github, instagram, whatsapp } = contactContent;
+  const { email } = contactContent;
   const mailto = `mailto:${email}`;
+  const [emailLocal, emailDomain] = email.split("@");
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="scroll-mt-20 bg-bg py-20 md:py-28">
       <div className="container-page">
         <Reveal>
-          <div className="crop-marks rounded-md bg-inverse text-on-inverse [--cm:var(--on-inverse-2)] dark:border dark:border-line-strong">
-            <div className="relative overflow-hidden rounded-md p-6 md:p-10 lg:p-12">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-blueprint mask-fade-center opacity-[.06] [--grid:var(--on-inverse)]"
-              />
+          <div className="relative overflow-hidden rounded-md border border-white/10 bg-[#0b0c0d] text-[#f2f3f4]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-blueprint mask-fade-center opacity-[.05] [--grid:#ffffff]"
+            />
 
-              <div className="relative">
-                {/* Header */}
-                <div className="mb-10">
-                  <p className="t-eyebrow text-on-inverse-2">
-                    <span className="text-on-inverse">06</span> / Contact
-                  </p>
-                  <h2 id="contact-title" className="mt-4 max-w-[28ch] t-h2 text-balance text-on-inverse">
-                    Let&apos;s build something that works in the field.
-                  </h2>
-                  <p className="mt-3 max-w-[52ch] t-lede text-on-inverse-2">
-                    Open to collaboration on IoT, embedded systems and telemetry projects.
-                    {!availability.open ? (
-                      <span className="mt-2 flex items-center gap-2 text-sm text-on-inverse/40">
-                        <span className="inline-block size-1.5 rounded-full bg-on-inverse/30" aria-hidden="true" />
-                        {availability.label}
-                      </span>
-                    ) : null}
-                  </p>
-                </div>
+            <div className="relative p-6 md:p-10 lg:p-12">
+              <h2 id="contact-title" className="sr-only">
+                Contact
+              </h2>
 
-                {/* Email — featured */}
-                <div className="mb-4 flex flex-col gap-3 rounded-sm border border-on-inverse/15 bg-on-inverse/5 p-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-sm bg-accent/20 text-accent">
-                      <FiMail aria-hidden="true" className="size-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <span className="block font-mono text-[0.625rem] uppercase tracking-wider text-on-inverse/40">
-                        Email
-                      </span>
-                      <a
-                        href={mailto}
-                        className={cn("block text-sm font-semibold text-on-inverse truncate hover:underline underline-offset-4", focusInverse)}
-                        title={email}
-                      >
-                        {email}
-                      </a>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
+              <p className="t-eyebrow text-[#8b929a]">
+                <span className="text-[#f2f3f4]">06</span> / Contact
+              </p>
+              <p className="mt-4 max-w-[46ch] text-sm leading-relaxed text-[#a8aeb5]">
+                Open to collaboration on IoT, embedded systems and telemetry projects.
+              </p>
+
+              <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_230px] lg:gap-14">
+                <div className="min-w-0">
+                  <a
+                    href={mailto}
+                    className={cn(
+                      "inline-block max-w-full font-display text-[clamp(1.25rem,2.6vw+0.5rem,2.5rem)] leading-[1.1] font-bold tracking-[-0.03em] text-[#f2f3f4] [overflow-wrap:anywhere] transition-colors duration-(--dur-fast) hover:text-primary",
+                      focusPanel,
+                    )}
+                  >
+                    {emailLocal}
+                    <wbr />@{emailDomain}
+                  </a>
+
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
                     <CopyEmailButton
                       email={email}
+                      label="Copy"
                       className={cn(
-                        "grid size-10 place-items-center rounded-sm border border-on-inverse/15 text-on-inverse-2",
-                        "transition-colors duration-(--dur-fast) hover:bg-on-inverse/10 hover:text-on-inverse",
-                        focusInverse,
+                        "inline-flex h-10 items-center gap-2 rounded-xs border border-white/20 px-4 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-white/70 transition-colors duration-(--dur-fast) hover:border-white/40 hover:text-white",
+                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                       )}
                     />
-                    <Button href={mailto} variant="inverse" size="sm">
+                    <a
+                      href={mailto}
+                      className={cn(
+                        "inline-flex h-10 items-center gap-2 rounded-xs bg-primary px-4 font-mono text-[0.625rem] font-semibold uppercase tracking-[0.14em] text-on-primary transition-colors duration-(--dur-fast) hover:bg-primary-hover",
+                        "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                      )}
+                    >
                       Send email
-                    </Button>
+                      <span aria-hidden="true">↗</span>
+                    </a>
                   </div>
                 </div>
 
-                {/* Channel grid */}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                  <ChannelCard
-                    href={whatsapp}
-                    label="WhatsApp"
-                    handle="Chat"
-                    icon={<FiMessageCircle />}
-                    external
-                    accent
-                  />
-                  <ChannelCard
-                    href={linkedin}
-                    label="LinkedIn"
-                    handle="Connect"
-                    icon={<FiLinkedin />}
-                    external
-                  />
-                  <ChannelCard
-                    href={github}
-                    label="GitHub"
-                    handle={`@${github.replace(/\/+$/, "").split("/").pop()}`}
-                    icon={<FiGithub />}
-                    external
-                  />
-                  <ChannelCard
-                    href={instagram}
-                    label="Instagram"
-                    handle="@rijkhan_"
-                    icon={<FiInstagram />}
-                    external
-                  />
-                </div>
-
-                {/* CV download strip */}
-                <div className="mt-4 flex items-center justify-between rounded-sm border border-on-inverse/10 bg-on-inverse/[.03] px-4 py-3">
-                  <div className="flex items-center gap-3 min-w-0">
-                    <FiDownload aria-hidden="true" className="size-4 shrink-0 text-on-inverse/40" />
-                    <span className="text-sm text-on-inverse/60">
-                      Curriculum Vitae
-                    </span>
+                <dl className="space-y-4 lg:border-l lg:border-white/10 lg:pl-8">
+                  <div>
+                    <dt className="sr-only">Availability</dt>
+                    <dd className="flex items-center gap-2 font-mono text-[0.5625rem] uppercase tracking-[0.16em]">
+                      <span
+                        aria-hidden="true"
+                        className={cn("inline-block size-1.5 rounded-full", availability.open ? "bg-primary" : "bg-[#8b929a]")}
+                      />
+                      <span className={availability.open ? "text-primary" : "text-[#a8aeb5]"}>
+                        {availability.open ? "Open to work" : availability.label}
+                      </span>
+                    </dd>
                   </div>
-                  <Button href="/cv.pdf" download variant="inverse" size="sm">
-                    Download CV
-                  </Button>
-                </div>
+
+                  {[
+                    { label: "Base", value: "Jakarta, Indonesia" },
+                    { label: "Hours", value: "09:00 — 18:00 UTC+7" },
+                    { label: "Response", value: "Best via email" },
+                  ].map((row) => (
+                    <div key={row.label}>
+                      <dt className="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-[#8b929a]">{row.label}</dt>
+                      <dd className="mt-1 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-[#d6dade]">{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+
+              <div className="mt-10 h-px bg-white/10" />
+
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+                <ul className="flex flex-wrap gap-x-6 gap-y-3">
+                  {channels.map((channel) => (
+                    <li key={channel.label}>
+                      <a
+                        href={channel.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={cn(
+                          "group inline-flex items-center gap-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-[#a8aeb5] transition-colors duration-(--dur-fast) hover:text-white",
+                          "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary",
+                        )}
+                      >
+                        {channel.label}
+                        <span aria-hidden="true" className="text-[#8b929a] transition-colors group-hover:text-primary">
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+
+                <a
+                  href="/cv.pdf"
+                  download
+                  className={cn(
+                    "inline-flex items-center gap-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-[#f2f3f4] transition-colors duration-(--dur-fast) hover:text-primary",
+                    focusPanel,
+                  )}
+                >
+                  CV.PDF
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-5 font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-[#8b929a]">
+                <span>Rizkan Harin · IoT &amp; AI engineering</span>
+                <span>Jakarta · UTC+7</span>
               </div>
             </div>
           </div>
