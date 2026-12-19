@@ -1,16 +1,1 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512">
-  <title>HSPACE Orbit Monogram Variations</title>
-  <g id="Artboard_Fill" data-name="Artboard Fill">
-    <rect x="0" y="0" width="512" height="512" fill="#f5f7fb"/>
-  </g>
-  <g id="Layer_1" data-name="Layer 1">
-    <g>
-      <path id="Ring_02" data-name="Ring 02" d="M160.737 315 C148.311 293.477 180.888 251.405 233.5 221.029 C286.112 190.653 338.836 183.477 351.263 205 C363.689 226.523 331.112 268.595 278.5 298.971 C225.888 329.347 173.164 336.523 160.737 315 Z" fill="none" stroke="#afc5ff" stroke-width="2.5" stroke-miterlimit="10"/>
-      <rect id="H_02_kiri" data-name="H 02 kiri" x="206" y="200" width="24" height="120" fill="#0b1220"/>
-      <rect id="H_02_kanan" data-name="H 02 kanan" x="282" y="200" width="24" height="120" fill="#0b1220"/>
-      <rect id="H_02_bar" data-name="H 02 bar" x="206" y="252" width="100" height="16" fill="#0b1220"/>
-      <circle id="Satelit_02" data-name="Satelit 02" cx="351" cy="205" r="6.5" fill="#ff7a45"/>
-    </g>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512"><rect x="36" y="36" width="440" height="440" rx="132" fill="#0F172A"/><path d="M194.4 379.2 L194.4 141.6 M194.4 251.6 A79.2 79.2 0 0 1 352.8 251.6 L352.8 379.2" fill="none" stroke="#FFFFFF" stroke-width="61.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="396.8" cy="115.2" r="28.6" fill="#F97316"/></svg>

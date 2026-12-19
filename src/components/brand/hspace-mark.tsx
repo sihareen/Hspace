@@ -9,34 +9,31 @@ type HspaceMarkProps = {
 };
 
 /**
- * HSPACE orbit monogram (from the brand exploration board).
- * Navy H, light-blue orbit, orange satellite — drawn on the light icon tile.
+ * Official Hspace brand icon V1 (Hspace-brand-icon/svg/hspace-icon.svg):
+ * white lowercase h on a navy rounded tile, orange dot top-right.
  */
 export function HspaceMark({ size = 32, className, label }: HspaceMarkProps) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="142 148 224 224"
-      className={cn("shrink-0 rounded-[22%] ring-1 ring-black/[0.06]", className)}
+      viewBox="0 0 512 512"
+      className={cn("shrink-0", className)}
       role={label ? "img" : undefined}
       aria-hidden={label ? undefined : true}
       focusable="false"
     >
       {label ? <title>{label}</title> : null}
-      <rect x="142" y="148" width="224" height="224" fill="#F5F7FB" />
+      <rect x="36" y="36" width="440" height="440" rx="132" fill="#0F172A" />
       <path
-        d="M160.737 315 C148.311 293.477 180.888 251.405 233.5 221.029 C286.112 190.653 338.836 183.477 351.263 205 C363.689 226.523 331.112 268.595 278.5 298.971 C225.888 329.347 173.164 336.523 160.737 315 Z"
+        d="M194.4 379.2 L194.4 141.6 M194.4 251.6 A79.2 79.2 0 0 1 352.8 251.6 L352.8 379.2"
         fill="none"
-        stroke="#AFC5FF"
-        strokeWidth="1.1"
+        stroke="#FFFFFF"
+        strokeWidth="61.6"
+        strokeLinecap="round"
         strokeLinejoin="round"
-        vectorEffect="non-scaling-stroke"
       />
-      <rect x="206" y="200" width="24" height="120" fill="#0B1220" />
-      <rect x="282" y="200" width="24" height="120" fill="#0B1220" />
-      <rect x="206" y="252" width="100" height="16" fill="#0B1220" />
-      <circle cx="351" cy="205" r="7" fill="#FF7A45" />
+      <circle cx="396.8" cy="115.2" r="28.6" fill="#F97316" />
     </svg>
   );
 }
